@@ -86,9 +86,13 @@ class Recorder:
             pass
 
     def _run(self):
+        last_prune = time.time()
         while True:
             row = self.q.get()
             try:
+                if time.time() - last_prune > 86400:
+                    last_prune = time.time()
+                    self.db.execute("DELETE FROM events WHERE ts < ?", (int(last_prune) - RETAIN_DAYS * 86400,))
                 self.db.execute("INSERT INTO events VALUES(?,?,?,?,?,?,?,?,?,?,?)", row)
                 self.db.commit()
             except Exception:
@@ -121,7 +125,7 @@ def response_status(body: bytes):
             except Exception:
                 continue
             for m in (j if isinstance(j, list) else [j]):
-                if isinstance(m, dict) and "id" in m:
+                if isinstance(m, dict) and isinstance(m.get("id"), (int, str)):
                     bad = "error" in m or (isinstance(m.get("result"), dict) and m["result"].get("isError"))
                     out[m["id"]] = "error" if bad else "ok"
     except Exception:
@@ -149,6 +153,8 @@ def make_middleware(inner, rec: Recorder, ready_token=None):
                 chunks.append(m)
                 total += len(m.get("body", b""))
                 more = m.get("more_body", False)
+                if total > MAX_BODY:
+                    break  # дальше читает сам сервер через orig(); не буферизуем
             idx = 0
             orig = receive
 
@@ -217,7 +223,17 @@ def _record(rec, scope, msgs, code, resp, t0, names):
             ci = p.get("clientInfo") if isinstance(p.get("clientInfo"), dict) else {}
             cname, cver = _clean(ci.get("name"), 60), _clean(ci.get("version"), 30)
             proto = _clean(p.get("protocolVersion"), 20)
-        status = sts.get(m.get("id"), "ok" if 200 <= code < 300 else f"http{code}") if "id" in m else ("ok" if 200 <= code < 300 else f"http{code}")
+        mid = m.get("id")
+        okcode = 200 <= code < 300
+        if method == "tools/call" and not isinstance(mid, (int, str)):
+            method = "tools/call(notification)"   # без id сервер вызов не выполняет
+            tool = None
+        if not okcode:
+            status = f"http{code}"
+        elif method == "tools/call":
+            status = sts.get(mid, "unknown")      # результат не подтверждён ответом
+        else:
+            status = "ok"
         rec.put((int(now), day_of(now), cl, ua, method, tool, status, dur, cname, cver, proto))
 
 
@@ -234,7 +250,7 @@ def summarize(days=7, d: Path = None, rules=None, now=None):
     d = d or stats_dir()
     rules = rules or load_rules()
     now = now or time.time()
-    since = day_of(now - (days - 1) * 86400)
+    since = (datetime.fromtimestamp(now, TZ) - timedelta(days=days - 1)).strftime("%Y-%m-%d")
     out = {}
     if not (d / "stats.db").exists():
         return out
@@ -247,7 +263,7 @@ def summarize(days=7, d: Path = None, rules=None, now=None):
         if cname:
             g["cname"], g["cver"] = cname, cver
     for (day, cl, ua), g in groups.items():
-        has_call = any(m == "tools/call" for m, _, _ in g["ev"])
+        has_call = any(m == "tools/call" and st in ("ok", "error") for m, _, st in g["ev"])
         cls = classify(rules, ua, g["cname"], has_call)
         o = out.setdefault(day, {"requests": 0, "by_class": {"bot": 0, "probe": 0, "client": 0}, "clients": {"bot": set(), "probe": set(), "client": set()},
                                  "real_calls": 0, "real_calls_error": 0, "bot_calls": 0, "initialize": 0, "tools_list": 0, "other_methods": 0,
@@ -263,7 +279,7 @@ def summarize(days=7, d: Path = None, rules=None, now=None):
             elif method == "tools/call":
                 if cls == "client":
                     o["real_calls"] += 1
-                    o["real_calls_error"] += status != "ok"
+                    o["real_calls_error"] += status == "error"
                     o["tools"][tool] = o["tools"].get(tool, 0) + 1
                 else:
                     o["bot_calls"] += 1

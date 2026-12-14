@@ -2,6 +2,7 @@
 
 Streamable HTTP, stateless. Endpoint: /mcp . Content comes from data/*.json.
 """
+import asyncio
 import json
 import os
 from pathlib import Path
@@ -222,7 +223,7 @@ def build_app():
             if path == "/healthz":
                 return await JSONResponse({"ok": True})(scope, receive, send)
             if path == "/_stats" and method == "GET":
-                return await _stats_endpoint(scope, hdrs, JSONResponse)(scope, receive, send)
+                return await (await _stats_endpoint(scope, hdrs, JSONResponse))(scope, receive, send)
         return await inner(scope, receive, send)
 
     if os.environ.get("MCP_STATS") == "1":
@@ -235,7 +236,7 @@ def build_app():
     return app
 
 
-def _stats_endpoint(scope, hdrs, JSONResponse):
+async def _stats_endpoint(scope, hdrs, JSONResponse):
     """JSON со статистикой: только с loopback, без заголовка X-Forwarded-For и с токеном (файл <stats_dir>/token)."""
     import hmac
     import mcp_stats
@@ -248,11 +249,13 @@ def _stats_endpoint(scope, hdrs, JSONResponse):
         if host not in ("127.0.0.1", "::1") or "x-forwarded-for" in hdrs:
             return deny
         got = hdrs.get("authorization", "").removeprefix("Bearer ").strip()
-        if not hmac.compare_digest(got, tf.read_text().strip()):
+        want = tf.read_text().strip()
+        if not want or not got or not hmac.compare_digest(got, want):
             return deny
         from urllib.parse import parse_qs
         days = int((parse_qs(scope.get("query_string", b"").decode()).get("days") or ["7"])[0])
-        return JSONResponse(mcp_stats.summarize(max(1, min(days, 90))))
+        res = await asyncio.to_thread(mcp_stats.summarize, max(1, min(days, 90)))
+        return JSONResponse(res)
     except Exception:
         return deny
 

@@ -36,7 +36,7 @@ def make(tmp, boom=False):
 def drain(rec):
     for _ in range(100):
         if rec.q.empty():
-            time.sleep(0.1); return
+            time.sleep(0.4); return
         time.sleep(0.05)
 
 
@@ -87,6 +87,19 @@ def test_batch_and_failure_isolation():
         rec.db = None  # сломанная БД не должна ронять запрос
         rec.put(("bad",))
         out = run_req(mw, rpc("tools/list")); assert out[0]["status"] == 200
+
+
+def test_notification_and_oversize():
+    with tempfile.TemporaryDirectory() as t:
+        mw, rec, seen = make(t)
+        n = json.dumps({"jsonrpc": "2.0", "method": "tools/call", "params": {"name": "pricing"}}).encode()
+        run_req(mw, n, ua="zzz")                      # без id: не реальный вызов
+        big = b" " * (s.MAX_BODY + 10) + rpc("tools/list")
+        run_req(mw, big)                              # слишком большое тело: разбор пропущен, сервер получил тело
+        drain(rec)
+        o = list(s.summarize(1, Path(t)).values())[0]
+        assert o["real_calls"] == 0 and o["by_class"]["client"] == 0, o
+        assert len(seen["body"]) > s.MAX_BODY
 
 
 def test_non_mcp_passthrough():
