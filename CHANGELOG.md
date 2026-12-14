@@ -16,3 +16,15 @@ Times are US Eastern. Newest first.
 - What: case studies, features, AI, integrations, README, tool description and llms files now use anonymized labels (concept, city, state) with the same numbers as smartypos.us. No restaurant names, no site URLs of clients. llms files copied from the site (webroot) after its 2026-11-23 update. Case study URLs point to the new anonymous pages.
 - Why: owner request, same as the site.
 - Rollback: git revert the commit, then sudo systemctl restart smartypos-public-mcp.
+
+## Backfill for 2026-11-18 and 2026-11-19 (added 2026-12-14 from git history)
+
+Rollback for any entry: `git revert <commit>`, then `sudo systemctl restart smartypos-public-mcp`. A registry publication is not undone by a revert.
+
+### 2026-11-19 ET
+- 18:43: new `guides_and_faq` tool (summary of the Toast lawsuit allegations, guide and tool links, FAQ highlights); llms files refreshed. Commit `07fe17e`.
+- 14:59: TouchBistro and SkyTab comparison pages and new alternatives links added to the data and llms files. Commit `efaca22`.
+
+### 2026-11-18 ET
+- 09:37: publishing instructions corrected (login flag); version 1.0.0 recorded as published to the official registry. Commit `b3d69c6`.
+- 07:41: first release of the public read-only MCP server (Syrve / iiko USA). Commit `da0f39c` (initial import: do not revert as a whole).
