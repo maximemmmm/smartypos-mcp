@@ -6,6 +6,9 @@ After=network.target
 User=openclaw
 WorkingDirectory=/home/openclaw/work/smartypos-mcp
 Environment=MCP_HOST=127.0.0.1 MCP_PORT=8140
+# Счётчик вызовов MCP (mcp_stats.py). Выключить: MCP_STATS=0 и restart. Данные: /var/lib/smartypos-mcp (вне git)
+Environment=MCP_STATS=0 MCP_STATS_DIR=/var/lib/smartypos-mcp
+StateDirectory=smartypos-mcp
 ExecStart=/home/openclaw/work/smartypos-mcp/.venv/bin/python server.py
 Restart=always
 RestartSec=3

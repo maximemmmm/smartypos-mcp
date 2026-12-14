@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""mcp-stats [--days N] [--json] [--weekly]  — статистика счётчика MCP (читает MCP_STATS_DIR, по умолчанию /var/lib/smartypos-mcp)."""
+import argparse, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import mcp_stats as s
+ap = argparse.ArgumentParser()
+ap.add_argument("--days", type=int, default=7)
+ap.add_argument("--json", action="store_true")
+ap.add_argument("--weekly", action="store_true")
+a = ap.parse_args()
+if a.weekly:
+    print(s.weekly_line())
+elif a.json:
+    print(json.dumps(s.summarize(a.days), ensure_ascii=False, indent=1))
+else:
+    print(s.format_report(s.summarize(a.days)))

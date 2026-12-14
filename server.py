@@ -221,9 +221,40 @@ def build_app():
                 return await JSONResponse(LANDING)(scope, receive, send)
             if path == "/healthz":
                 return await JSONResponse({"ok": True})(scope, receive, send)
+            if path == "/_stats" and method == "GET":
+                return await _stats_endpoint(scope, hdrs, JSONResponse)(scope, receive, send)
         return await inner(scope, receive, send)
 
+    if os.environ.get("MCP_STATS") == "1":
+        try:
+            import mcp_stats
+            rec = mcp_stats.Recorder(mcp_stats.stats_dir(), tool_names=lambda: {t.name for t in mcp._tool_manager.list_tools()})
+            return mcp_stats.make_middleware(app, rec)
+        except Exception as e:  # счётчик не должен ломать сервер
+            print("mcp_stats disabled:", e)
     return app
+
+
+def _stats_endpoint(scope, hdrs, JSONResponse):
+    """JSON со статистикой: только с loopback, без заголовка X-Forwarded-For и с токеном (файл <stats_dir>/token)."""
+    import hmac
+    import mcp_stats
+    deny = JSONResponse({"error": "not found"}, status_code=404)
+    try:
+        tf = mcp_stats.stats_dir() / "token"
+        if not tf.exists():
+            return deny
+        host = (scope.get("client") or ("",))[0]
+        if host not in ("127.0.0.1", "::1") or "x-forwarded-for" in hdrs:
+            return deny
+        got = hdrs.get("authorization", "").removeprefix("Bearer ").strip()
+        if not hmac.compare_digest(got, tf.read_text().strip()):
+            return deny
+        from urllib.parse import parse_qs
+        days = int((parse_qs(scope.get("query_string", b"").decode()).get("days") or ["7"])[0])
+        return JSONResponse(mcp_stats.summarize(max(1, min(days, 90))))
+    except Exception:
+        return deny
 
 
 app = build_app()

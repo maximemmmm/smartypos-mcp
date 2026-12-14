@@ -1,0 +1,6 @@
+{
+  "_comment": "Правила классов клиентов. Подстроки без учёта регистра ищутся в User-Agent и в clientInfo.name. Порядок: bot -> probe -> client -> поведение (есть tools/call = client, иначе probe).",
+  "bot": ["sentineloracle", "mcpbeat", "hostedmcpbot", "glama", "contextdogbot", "strata-observatory", "tendbble", "agent-tools.cloud-crawler", "connectorrank", "aive-mcp", "agentvalcon", "ranksharkbot", "agent-trust-probe", "coda-agent-runtime", "crawler", "spider", "bot/", "bot)"],
+  "probe": ["ainet-probe", "alalanet-prober", "protogrid-probe", "-probe", "prober", "healthcheck", "health-check", "uptime", "liveness", "monitor", "scanner"],
+  "client": ["claude", "anthropic", "chatgpt", "openai", "cursor", "vscode", "visual studio code", "windsurf", "cline", "goose", "zed", "continue", "perplexity", "gemini", "mcp-inspector", "copilot", "raycast", "lmstudio"]
+}

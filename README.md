@@ -49,3 +49,6 @@ Content lives in `data/*.json` (plus `data/llms*.txt`, copies of the website fil
 Registry publishing: see `docs/PUBLISH.md`.
 
 MIT License. (c) Sheno Inc.
+
+## Статистика вызовов
+`./mcp-stats --days 7` (включается `MCP_STATS=1`, данные в `MCP_STATS_DIR`, вне git). Правила ботов: `stats_rules.json`. Недельная строка: `mcp_stats.weekly_line()`.

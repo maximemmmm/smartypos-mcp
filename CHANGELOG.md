@@ -2,6 +2,11 @@
 
 Times are US Eastern. Newest first.
 
+## 2026-12-14 ET: счётчик реальных вызовов (tools/call)
+- Что: новый модуль `mcp_stats.py` считает JSON-RPC запросы к /mcp по дням: initialize (clientInfo), tools/list, tools/call (имя инструмента, ok/error, длительность), прочее. Класс клиента bot/probe/client по правилам `stats_rules.json` (User-Agent и clientInfo) и по поведению; «реальный вызов» = tools/call от клиента класса client. Хранится в SQLite `/var/lib/smartypos-mcp/stats.db` (вне git): IP только как хэш с солью, User-Agent до 80 символов, аргументы и ответы не сохраняются. Отчёт: `mcp-stats --days N` (`--json`, `--weekly`); JSON `GET /_stats` только с 127.0.0.1 и токеном из файла `/var/lib/smartypos-mcp/token`, снаружи nginx его не отдаёт. Ошибка счётчика не влияет на ответ. Включается флагом `MCP_STATS=1` в юните.
+- Зачем: nginx не видит тело запроса и не отличает tools/call от проверок каталогов; владелец хочет видеть настоящих ИИ-клиентов.
+- Откат: в юните `MCP_STATS=0` + `sudo systemctl daemon-reload && sudo systemctl restart smartypos-public-mcp`; полностью: git revert коммита.
+
 ## 2026-11-24 ET: Redman brand names removed
 - What: the Redman group and its venue names are replaced by "Restaurant group (3 restaurants: bar & grill, barbecue, deli), Russia" in case_studies, ai, features, README, tool description and llms files.
 - Rollback: git revert the commit, then sudo systemctl restart smartypos-public-mcp.
