@@ -32,7 +32,7 @@
  "integration_labels": "Native (official Syrve connector or module, some separate licenses), Via Deliverect, Via SmartyPOS (our build), On request. No official Syrve connector is claimed for DoorDash or Grubhub direct, 7shifts, Restaurant365, MarginEdge, OpenTable or Resy.",
  "faq_highlights": [
   {"q": "Can I use my own card processor with Syrve through SmartyPOS?", "a": "The software is not tied to a processor. We quote rates on the demo and confirm terminal compatibility for the US before you buy."},
-  {"q": "What does SmartyPOS cost?", "a": "Counter $59, Service $99, Group $129 per month. Card processing is separate and quoted on the demo."},
+  {"q": "What does SmartyPOS cost?", "a": "Basic $59, Professional $99, Enterprise $129 per month. Card processing is separate and quoted on the demo."},
   {"q": "Is there Russian-language support?", "a": "Yes. Onboarding, training and support are in English and Russian."},
   {"q": "Where is Syrve weaker than other POS systems?", "a": "No single-vendor integrated card payment in the US, no business loans, no promised 24/7 phone support, and no guest ordering through ChatGPT or Claude (Square announced that in July 2026)."}
  ]

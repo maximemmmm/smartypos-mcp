@@ -2,66 +2,58 @@
  "updated": "2026-11",
  "cases": [
   {
-   "name": "Pizzeria, Sarasota, FL (our own)",
+   "name": "Family pizzeria, Florida",
    "type": "Pizzeria on Syrve",
    "url": "https://smartypos.us/case-studies/pizzeria-sarasota-fl/",
    "facts": [
-    "Own commission-free ordering site live since 2026-11-16; Lighthouse 100/100/100 (performance 97 on mobile).",
-    "Replay test: 180 of 194 historic orders accepted, totals matched to the cent on 142/160 comparable orders.",
-    "Own-driver delivery: 1,781 deliveries May-Nov 2026, median 25 min in transit.",
-    "Call recordings + AI review: ~947 calls/month, 94% answered.",
-    "Google ROAS by calls: Maps Local 5.44x vs Search 0.68x.",
-    "Delivery apps are about 4% of sales (about $2.7k a month); Uber Eats prices +25% by price order.",
-    "Corporate catering site + B2B CRM live since 2026-11-10."
+    "Own commission-free ordering site connected to Syrve.",
+    "Own-driver delivery dispatch.",
+    "Calls and ads tied to real checks.",
+    "Call recordings with nightly AI review."
    ]
   },
   {
-   "name": "Food court, Los Angeles, CA",
+   "name": "Food hall, California",
    "type": "Full Syrve launch",
    "url": "https://smartypos.us/case-studies/food-court-los-angeles-ca/",
    "facts": [
-    "At the first audit 238 of 261 dishes had no price and no tax was assigned.",
-    "Menu, recipes, 11% tax on 387 items, Cloud API, external menu (226 items), in about a week.",
-    "Price-change orders #0001-0013 via API.",
-    "Private tenant MCP for Claude/ChatGPT live."
+    "Full launch from a messy setup to a clean menu and correct tax.",
+    "Price-change orders via API.",
+    "Private tenant MCP for Claude/ChatGPT."
    ]
   },
   {
-   "name": "Russian restaurant, New York, NY",
+   "name": "Full-service restaurant, New York",
    "type": "Marketplaces via Deliverect",
    "url": "https://smartypos.us/case-studies/russian-restaurant-new-york-ny/",
    "facts": [
-    "Uber Eats and DoorDash into Syrve via Deliverect: about $69k a month, 15% of sales (Aug-Oct 2026).",
-    "Price-sync fault traced in one day; Uber Eats $375 per-item cap identified.",
-    "Kitchen-note modifier group hidden from the delivery-app menu on 91 of 92 dishes (112 dishes in the menu)."
+    "Delivery apps through Deliverect kept in sync with the POS.",
+    "Price-sync fault traced in one day."
    ]
   },
   {
-   "name": "Cake shop and cafe (2 locations), Brooklyn, NY",
+   "name": "Bakery-cafe chain, New York",
    "type": "Marketplaces via Deliverect",
    "url": "https://smartypos.us/case-studies/cake-shop-brooklyn-ny/",
    "facts": [
-    "Uber Eats, DoorDash and Grubhub via Deliverect: about $62k a month, 29% of sales (Aug-Oct 2026).",
-    "Time-zone fault after the clocks changed (53 app orders the day before, 0 that morning) fixed the same day.",
-    "Both locations reported together on one Syrve chain: $47-51k of sales a week."
+    "One chain, three delivery apps through Deliverect.",
+    "Time-zone fault after the clocks changed fixed the same day."
    ]
   },
   {
-   "name": "Restaurant and bar, West Palm Beach, FL",
+   "name": "Restaurant and bar, Florida",
    "type": "Sales history from Syrve",
    "url": "https://smartypos.us/case-studies/restaurant-bar-west-palm-beach-fl/",
    "facts": [
-    "38 months of sales history pulled read-only through the Syrve API.",
-    "Same method as for our own restaurants; views by day, week, month, weekday and payment type."
+    "Years of sales history pulled read-only through the Syrve API."
    ]
   },
   {
-   "name": "Uzbek restaurant, New York, NY",
+   "name": "Restaurant, New York",
    "type": "Syrve connected, read-only reporting",
    "url": "https://smartypos.us/case-studies/uzbek-restaurant-new-york-ny/",
    "facts": [
-    "Read-only API access for reports.",
-    "No delivery-app orders recorded in the POS in Aug-Oct 2026 (no Deliverect connection yet)."
+    "Read-only API access for reports."
    ]
   },
   {
@@ -69,18 +61,17 @@
    "type": "Syrve/iiko chain automation",
    "url": "https://smartypos.us/case-studies/",
    "facts": [
-    "Daily manager digest, cash report, payroll reconciled to the cent (a barbecue restaurant, 1-15 Nov 2026).",
-    "Inventory discrepancies cut from 2.8M to 1.2M RUB over 6 counts.",
-    "Kitchen speed 15.0 to 12.5 min after chef change.",
-    "Tenant MCP live."
+    "Daily manager digest, cash report, payroll reconciliation.",
+    "Inventory audit checks and kitchen-speed analytics.",
+    "Tenant MCP."
    ]
   },
   {
-   "name": "Italian restaurant, Boynton Beach, FL (ours, Toast)",
+   "name": "Italian restaurant, Florida (Toast)",
    "type": "Toast restaurant using SmartyPOS marketing tooling",
    "url": "https://smartypos.us/case-studies/",
    "facts": [
-    "POS to Meta Conversions API: event match quality 8.93.",
+    "POS to Meta Conversions API.",
     "First-hand experience with Toast API limits informs the comparison data."
    ]
   }

@@ -1,4 +1,9 @@
-# Changelog: smartypos-mcp (public informational MCP server)
+# Changelog
+
+## 2026-12-14 ET: restaurant figures removed from public data (branch, not deployed)
+- What: case studies, features, AI capabilities and llms files no longer publish sales, order, call, delivery or ad figures of restaurants; texts and Syrve plan names now match smartypos.us.
+- Why: restaurant figures are not published.
+- Rollback: revert this commit, restart smartypos-public-mcp.
 
 Times are US Eastern. Newest first.
 
@@ -8,8 +13,8 @@ Times are US Eastern. Newest first.
 - Включено на проде 2026-12-14 (MCP_STATS=1 в юните).
 - Откат: в юните `MCP_STATS=0` + `sudo systemctl daemon-reload && sudo systemctl restart smartypos-public-mcp`; полностью: git revert коммита.
 
-## 2026-11-24 ET: Redman brand names removed
-- What: the Redman group and its venue names are replaced by "Restaurant group (3 restaurants: bar & grill, barbecue, deli), Russia" in case_studies, ai, features, README, tool description and llms files.
+## 2026-11-24 ET: venue names removed
+- What: a client group and its venue names are replaced by "Restaurant group (3 restaurants: bar & grill, barbecue, deli), Russia" in case_studies, ai, features, README, tool description and llms files.
 - Rollback: git revert the commit, then sudo systemctl restart smartypos-public-mcp.
 
 ## 2026-11-23 ET: restaurant names removed from the public data

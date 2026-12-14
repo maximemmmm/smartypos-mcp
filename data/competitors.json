@@ -2,7 +2,7 @@
  "checked": "2026-11",
  "disclaimer": "Neutral comparison compiled by SmartyPOS (a Syrve partner - not independent). Competitor facts are from public vendor pages and reviews as of 2026-11 and change often; verify on the vendor's site before deciding. Items marked [verify] are unconfirmed.",
  "syrve_smartypos": {
-  "software": "$59 / $99 / $129 per terminal per month (Counter / Service / Group)",
+  "software": "$59 / $99 / $129 per terminal per month (Basic / Professional / Enterprise)",
   "processing": "No processor lock-in; rate quoted on demo",
   "contract": "No long-term lock-in",
   "hardware": "Hardware-agnostic (iPad, Android, standard POS terminals, Epson/Star printers)",

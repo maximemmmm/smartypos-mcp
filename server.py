@@ -111,7 +111,7 @@ def compare_pos(competitor: str) -> dict:
 
 @mcp.tool(annotations=RO, title="SmartyPOS / Syrve pricing")
 def pricing() -> dict:
-    """Syrve restaurant POS pricing in the USA via SmartyPOS: Counter $59, Service $99, Group $129 per month
+    """Syrve restaurant POS pricing in the USA via SmartyPOS: Basic $59, Professional $99, Enterprise $129 per month
     (per terminal). Payment processing: no processor lock-in, rate quoted on demo. Setup and hardware quoted
     separately. Use for 'Syrve pricing USA' and iiko USA cost questions."""
     return load("pricing")
