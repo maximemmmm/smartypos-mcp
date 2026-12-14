@@ -40,6 +40,20 @@ MCP_PORT=8140 .venv/bin/python server.py      # http://127.0.0.1:8140/mcp
 .venv/bin/python tests/e2e.py http://127.0.0.1:8140/mcp
 ```
 
+## Tests
+
+```bash
+.venv/bin/pip install pytest
+.venv/bin/python -m pytest tests/
+```
+
+- `tests/test_server.py`: offline checks of tools, resources, prompt and data files (no network).
+- `tests/test_stats.py`: call counter.
+- `tests/test_no_leaks.py`: scans tracked files for secrets, private keys, private IPs and secret-like files. Run before every publication.
+- `tests/e2e.py`: live check of a running endpoint (not part of pytest).
+
+Requires `mcp<2` (see `requirements.txt`); the tests are skipped if mcp 2.x is installed.
+
 Content lives in `data/*.json` (plus `data/llms*.txt`, copies of the website files). No secrets.
 
 ## Deployment (Ubuntu, systemd, nginx)
@@ -50,5 +64,6 @@ Registry publishing: see `docs/PUBLISH.md`.
 
 MIT License. (c) Sheno Inc.
 
-## Статистика вызовов
-`./mcp-stats --days 7` (включается `MCP_STATS=1`, данные в `MCP_STATS_DIR`, вне git). Правила ботов: `stats_rules.json`. Недельная строка: `mcp_stats.weekly_line()`.
+## Call statistics (optional)
+
+Set `MCP_STATS=1` to count JSON-RPC calls per day (no arguments or responses stored, IPs only as salted hashes). Data lives in `MCP_STATS_DIR`, outside git. Report: `./mcp-stats --days 7`. Bot/probe rules: `stats_rules.json`. Weekly line: `mcp_stats.weekly_line()`. Off by default.
