@@ -40,6 +40,10 @@ MCP_PORT=8140 .venv/bin/python server.py      # http://127.0.0.1:8140/mcp
 .venv/bin/python tests/e2e.py http://127.0.0.1:8140/mcp
 ```
 
+## Security
+
+Read-only content server: no auth, no user data, no write actions. Optional call counter stores only salted IP hashes and truncated User-Agent (no arguments or responses), in a 0700 directory with 0600 files. `/_stats` answers only on loopback, without `X-Forwarded-For`, with a bearer token from a local file (404 otherwise). The Docker image runs as a non-root user. Dependencies checked with `pip-audit` (no known vulnerabilities). Report issues privately to the owner.
+
 ## Tests
 
 ```bash
@@ -53,6 +57,11 @@ MCP_PORT=8140 .venv/bin/python server.py      # http://127.0.0.1:8140/mcp
 - `tests/e2e.py`: live check of a running endpoint (not part of pytest).
 
 Requires `mcp<2` (see `requirements.txt`); the tests are skipped if mcp 2.x is installed.
+
+Feature summary (call counter, optional):
+- Counts JSON-RPC calls to `/mcp` per day; separates bots/probes from real clients (`stats_rules.json`).
+- Enable: `MCP_STATS=1` (data in `MCP_STATS_DIR`); report: `./mcp-stats --days 7`.
+- Disable/rollback: `MCP_STATS=0` and restart; full rollback: `git revert`.
 
 Content lives in `data/*.json` (plus `data/llms*.txt`, copies of the website files). No secrets.
 

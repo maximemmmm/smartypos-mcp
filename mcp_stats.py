@@ -48,10 +48,24 @@ def load_rules(path=RULES_FILE) -> dict:
 def _salt(d: Path) -> bytes:
     f = d / "salt"
     if not f.exists():
-        fd = os.open(f, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-        with os.fdopen(fd, "w") as h:
-            h.write(secrets.token_hex(32))
+        try:
+            fd = os.open(f, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(fd, "w") as h:
+                h.write(secrets.token_hex(32))
+        except FileExistsError:   # второй процесс создал соль одновременно
+            pass
     return f.read_text().strip().encode()
+
+
+def _private(d: Path):
+    """Каталог 0700, файлы БД 0600: внутри хэши IP и User-Agent (персональные данные)."""
+    try:
+        os.chmod(d, 0o700)
+        for n in ("stats.db", "stats.db-wal", "stats.db-shm", "salt"):
+            if (d / n).exists():
+                os.chmod(d / n, 0o600)
+    except OSError:
+        pass
 
 
 def connect(d: Path, readonly=False):
@@ -66,7 +80,7 @@ def connect(d: Path, readonly=False):
 
 class Recorder:
     def __init__(self, d: Path, tool_names=None):
-        d.mkdir(parents=True, exist_ok=True)
+        d.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.dir = d
         self.salt = _salt(d)
         self.tool_names = tool_names or (lambda: None)
@@ -74,6 +88,7 @@ class Recorder:
         self.db = connect(d)
         self.db.execute("DELETE FROM events WHERE ts < ?", (int(time.time()) - RETAIN_DAYS * 86400,))
         self.db.commit()
+        _private(d)
         threading.Thread(target=self._run, daemon=True, name="mcp-stats").start()
 
     def hash_ip(self, ip: str) -> str:
