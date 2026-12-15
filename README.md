@@ -54,6 +54,9 @@ Read-only content server: no auth, no user data, no write actions. Optional call
 - `tests/test_server.py`: offline checks of tools, resources, prompt and data files (no network).
 - `tests/test_stats.py`: call counter.
 - `tests/test_no_leaks.py`: scans tracked files for secrets, private keys, private IPs and secret-like files. Run before every publication.
+- `tests/test_local_e2e.py`: starts the server locally and runs `tests/e2e.py` against it.
+- `tests/test_consistency.py`: manifests, versions, prices, llms files.
+- `tests/test_security.py`: `/_stats` access control, file modes.
 - `tests/e2e.py`: live check of a running endpoint (not part of pytest).
 
 Requires `mcp<2` (see `requirements.txt`); the tests are skipped if mcp 2.x is installed.

@@ -8,7 +8,8 @@ Times are US Eastern. Newest first.
 - CI: `.github/workflows/tests.yml` runs pytest and pip-audit on PRs (read-only permissions); `STATE.md` records decisions.
 - `tests/test_consistency.py`: server.json version vs code, manifests, README prices vs data, Dockerfile contents, stats rules.
 - llms.txt and llms-full.txt prices and contact emails are checked against data/*.json.
-- Checked: 45 tests pass on mcp 1.x.
+- `tests/test_local_e2e.py`: starts the server on a free local port and runs `tests/e2e.py` over HTTP (no external network); also checks `/_stats` is 404 without a token.
+- Checked: 46 tests pass on mcp 1.x.
 - Rollback: git revert the commit.
 
 ## 2026-12-14 ET: счётчик реальных вызовов (tools/call)
