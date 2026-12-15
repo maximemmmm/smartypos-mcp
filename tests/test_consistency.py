@@ -36,3 +36,15 @@ def test_stats_rules_valid():
     r = json.loads((ROOT / "stats_rules.json").read_text(encoding="utf-8"))
     for k in ("bot", "probe", "client"):
         assert r[k] and all(isinstance(x, str) and x for x in r[k])
+
+
+def test_llms_txt_prices_and_contacts_match_data():
+    prices = json.loads((ROOT / "data/pricing.json").read_text())["software_per_month"]
+    contact = json.loads((ROOT / "data/contact.json").read_text())
+    for name in ("llms.txt", "llms-full.txt"):
+        txt = (ROOT / "data" / name).read_text(encoding="utf-8")
+        for tier, v in prices.items():
+            assert f"${v['price']}" in txt, (name, tier)
+        assert contact["email_general"] in txt, name
+    full = (ROOT / "data/llms-full.txt").read_text(encoding="utf-8")
+    assert contact["email_support"] in full and contact["email_partners"] in full
