@@ -58,6 +58,7 @@ Read-only content server: no auth, no user data, no write actions. Optional call
 - `tests/test_consistency.py`: manifests, versions, prices, llms files.
 - `tests/test_security.py`: `/_stats` access control, file modes.
 - `tests/test_deploy.py`: static checks of deploy files.
+- `tests/test_edges.py`: edge cases of the counter and public endpoints.
 - `tests/e2e.py`: live check of a running endpoint (not part of pytest).
 
 Requires `mcp<2` (see `requirements.txt`); the tests are skipped if mcp 2.x is installed.

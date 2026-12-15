@@ -10,7 +10,8 @@ Times are US Eastern. Newest first.
 - llms.txt and llms-full.txt prices and contact emails are checked against data/*.json.
 - `tests/test_local_e2e.py`: starts the server on a free local port and runs `tests/e2e.py` over HTTP (no external network); also checks `/_stats` is 404 without a token.
 - `tests/test_deploy.py`: static checks of the systemd unit and nginx files (loopback bind, hardening, only /mcp and / exposed, rate limit, spoof-proof X-Forwarded-For).
-- Checked: 49 tests pass on mcp 1.x.
+- `tests/test_edges.py`: rules loading, classification order, SSE parsing, empty reports, landing and /healthz, no internal data on the landing page. Coverage of server.py and mcp_stats.py about 90%.
+- Checked: 56 tests pass on mcp 1.x.
 - Rollback: git revert the commit.
 
 ## 2026-12-14 ET: счётчик реальных вызовов (tools/call)
