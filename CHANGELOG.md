@@ -6,7 +6,8 @@ Times are US Eastern. Newest first.
 - What: added `tests/test_server.py` (offline tests of tools, resources, prompt, data files) and `tests/test_no_leaks.py` (secret/private-key/private-IP scan of tracked files); README gained a Tests section and an English statistics section; Dockerfile now copies `mcp_stats.py` and `stats_rules.json` (the image previously lacked them, so the counter silently could not load). No server behavior change.
 - Security audit (code, history, dependencies): stats directory and DB/salt files now 0700/0600 (they hold IP hashes and User-Agent); salt creation no longer fails if two processes start at once; Docker image runs as non-root; `pip-audit` clean; no secrets in files or history. New `tests/test_security.py` covers `/_stats` access control, file modes, input cleaning.
 - CI: `.github/workflows/tests.yml` runs pytest and pip-audit on PRs (read-only permissions); `STATE.md` records decisions.
-- Checked: 39 tests pass on mcp 1.x.
+- `tests/test_consistency.py`: server.json version vs code, manifests, README prices vs data, Dockerfile contents, stats rules.
+- Checked: 44 tests pass on mcp 1.x.
 - Rollback: git revert the commit.
 
 ## 2026-12-14 ET: счётчик реальных вызовов (tools/call)
