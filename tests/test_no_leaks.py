@@ -43,3 +43,28 @@ def test_no_secret_patterns():
 
 def test_no_secret_files_tracked():
     assert not [p for p in tracked() if FORBIDDEN_FILES.search(p)]
+
+
+def test_removed_brand_names_do_not_return():
+    """Names removed from public data on 2026-11-23/24 (see CHANGELOG) must not reappear."""
+    banned = ["redman"]
+    skip = {"CHANGELOG.md", "STATE.md", "tests/test_no_leaks.py"}
+    hits = []
+    for p in tracked():
+        if p in skip:
+            continue
+        try:
+            low = (ROOT / p).read_text(encoding="utf-8").lower()
+        except UnicodeDecodeError:
+            continue
+        hits += [(p, b) for b in banned if b in low]
+    assert not hits, hits
+
+
+def test_case_studies_have_no_client_site_urls():
+    """Case studies may link only to smartypos.us pages, never to client sites."""
+    import json
+    txt = (ROOT / "data/case_studies.json").read_text(encoding="utf-8")
+    hosts = set(re.findall(r"https?://([A-Za-z0-9.-]+)", txt))
+    assert hosts <= {"smartypos.us", "www.smartypos.us"}, hosts
+    json.loads(txt)
