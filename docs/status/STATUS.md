@@ -6,14 +6,14 @@ Updated at every milestone. Newest entries on top in the log. Plain language fir
 
 Repo: github.com/maximemmmm/smartypos-mcp - default branch `main`. Runs on the VPS in `/home/openclaw/work/smartypos-mcp`.
 
-## What is live where (as of 2026-12-14)
+## What is live where (as of 2026-12-19)
 
 _Generated automatically by `status-sync` on the VPS (daily 06:40 ET). Do not edit this table by hand - add milestones with `status-log`._
 
 | Where | What runs | Version / commit | Notes |
 |---|---|---|---|
 | server checkout `/home/openclaw/work/smartypos-mcp` | working copy running in production on this VPS | `0a4cd5e` on `main` | last commit 2026-12-14 |
-| systemd service `smartypos-public-mcp.service` | SmartyPOS public informational MCP server | `0a4cd5e` | service active (running) since 2026-12-14 |
+| systemd service `smartypos-public-mcp.service` | SmartyPOS public informational MCP server | `0a4cd5e` | service active (running) since 2026-12-19 |
 | nginx `mcp.smartypos.us` | reverse proxy to this repo's service | `0a4cd5e` | https; public domain |
 
 ## Milestone log
